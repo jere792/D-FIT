@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D Fit - Iniciar Sesión</title>
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+</head>
+<body class="bg-dark">
+
+  <div class="container d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4 border-0" style="width: 450px; background: #1a1a1a;">
+
+      <!-- Logo y selector -->
+      <div class="text-center mb-4">
+        <h1 class="fw-bold mb-0">
+          <span class="text-warning">D</span> 
+          <span class="text-white">FIT</span>
+        </h1>
+        <p class="text-white-50 mb-3">Selecciona tu tipo de acceso</p>
+        
+        <div class="btn-group w-100 mb-3">
+          <button id="btnUsuario" class="btn btn-warning active fw-bold">USUARIO</button>
+          <button id="btnRecepcion" class="btn btn-dark text-warning fw-bold">RECEPCIÓN</button>
+        </div>
+      </div>
+
+      <!-- Formulario Usuario (visible por defecto) -->
+      <form id="formUsuario">
+        <div class="mb-3">
+          <label class="form-label text-white">Usuario</label>
+          <input type="text" class="form-control bg-dark text-white border-dark" placeholder="Ingrese su usuario">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label text-white">Contraseña</label>
+          <div class="input-group">
+            <input type="password" id="passwordUser" class="form-control bg-dark text-white border-dark" placeholder="********">
+            <button class="btn btn-outline-warning" type="button" id="toggleUserPass">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="d-grid mb-3">
+        <a href="../HTML/cliente.html" class="btn btn-warning fw-bold" role="button">INGRESAR</a>
+        </div>
+        
+        <div class="text-center">
+          <p class="mb-0 text-white-50">¿No tienes cuenta? <a href="../HTML/registrar-cliente.html" class="text-warning">Regístrate aquí</a></p>
+        </div>
+      </form>
+
+      <!-- Formulario Recepción (oculto por defecto) -->
+      <form id="formRecepcion" class="d-none">
+        <div class="mb-3">
+          <label class="form-label text-white">ID de empleado</label>
+          <input type="text" class="form-control bg-dark text-white border-dark" placeholder="Ingrese su ID">
+        </div>
+        
+        <div class="mb-3">
+          <label class="form-label text-white">Contraseña</label>
+          <div class="input-group">
+            <input type="password" id="passwordRecepcion" class="form-control bg-dark text-white border-dark" placeholder="********">
+            <button class="btn btn-outline-warning" type="button" id="toggleRecepcionPass">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+        </div>
+        
+        <div class="d-grid mb-3">
+          <a href="/HTML/recepcionista.html" class="btn btn-warning fw-bold">ACCESO STAFF</a>
+        </div>
+      </form>
+
+      <!-- Botón volver al inicio -->
+      <div class="text-center mt-3">
+        <a href="/HTML/index.html" class="btn btn-outline-light">
+          <i class="bi bi-arrow-left-circle"></i> Volver al Inicio
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Alternar entre formularios
+    document.getElementById('btnUsuario').addEventListener('click', function () {
+      this.classList.add('active', 'btn-warning');
+      document.getElementById('btnRecepcion').classList.remove('active', 'btn-warning');
+      document.getElementById('btnRecepcion').classList.add('btn-dark', 'text-warning');
+      document.getElementById('formUsuario').classList.remove('d-none');
+      document.getElementById('formRecepcion').classList.add('d-none');
+    });
+
+    document.getElementById('btnRecepcion').addEventListener('click', function () {
+      this.classList.add('active', 'btn-warning');
+      document.getElementById('btnUsuario').classList.remove('active', 'btn-warning');
+      document.getElementById('btnUsuario').classList.add('btn-dark', 'text-warning');
+      document.getElementById('formRecepcion').classList.remove('d-none');
+      document.getElementById('formUsuario').classList.add('d-none');
+    });
+
+    // Mostrar/ocultar contraseña usuario
+    document.getElementById('toggleUserPass').addEventListener('click', function () {
+      const passField = document.getElementById('passwordUser');
+      const icon = this.querySelector('i');
+      if (passField.type === 'password') {
+        passField.type = 'text';
+        icon.classList.replace('bi-eye', 'bi-eye-slash');
+      } else {
+        passField.type = 'password';
+        icon.classList.replace('bi-eye-slash', 'bi-eye');
+      }
+    });
+
+    // Mostrar/ocultar contraseña recepción
+    document.getElementById('toggleRecepcionPass').addEventListener('click', function () {
+      const passField = document.getElementById('passwordRecepcion');
+      const icon = this.querySelector('i');
+      if (passField.type === 'password') {
+        passField.type = 'text';
+        icon.classList.replace('bi-eye', 'bi-eye-slash');
+      } else {
+        passField.type = 'password';
+        icon.classList.replace('bi-eye-slash', 'bi-eye');
+      }
+    });
+  </script>
+
+</body>
+</html>

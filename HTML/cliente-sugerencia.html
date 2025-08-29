@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enviar Sugerencia - D FIT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+</head>
+<body class="bg-dark text-white">
+
+  <div class="container py-5">
+
+    <!-- Título -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold"><i class="bi bi-chat-dots text-warning"></i> Enviar Sugerencia</h2>
+      <p class="text-white-50">Tu opinión nos ayuda a mejorar.</p>
+    </div>
+
+    <!-- Formulario -->
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <form action="#" method="POST" onsubmit="mostrarModal(); return false;">
+          
+          <!-- DNI -->
+          <div class="mb-3">
+            <label for="dni" class="form-label">DNI</label>
+            <input type="text" id="dni" name="dni" class="form-control" pattern="[0-9]{8}" required placeholder="Ej: 12345678">
+          </div>
+
+          <!-- Categoría de la sugerencia -->
+          <div class="mb-3">
+            <label for="categoria" class="form-label">Categoría</label>
+            <select id="categoria" name="categoria" class="form-select" required>
+              <option value="">Seleccionar...</option>
+              <option value="instalaciones">Instalaciones</option>
+              <option value="atencion">Atención del personal</option>
+              <option value="horarios">Horarios</option>
+              <option value="equipos">Equipos</option>
+              <option value="servicios">Servicios adicionales</option>
+              <option value="otro">Otro</option>
+            </select>
+          </div>
+
+          <!-- Mensaje -->
+          <div class="mb-3">
+            <label for="mensaje" class="form-label">Sugerencia</label>
+            <textarea id="mensaje" name="mensaje" rows="5" class="form-control" required placeholder="Cuéntanos tu sugerencia..."></textarea>
+          </div>
+
+          <!-- Botón -->
+          <div class="d-grid">
+            <button type="submit" class="btn btn-warning fw-bold">
+              <i class="bi bi-send"></i> Enviar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal de confirmación -->
+    <div class="modal fade" id="modalSugerencia" tabindex="-1" aria-labelledby="modalSugerenciaLabel" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content bg-dark text-white border-success">
+          <div class="modal-header border-0">
+            <h5 class="modal-title text-success" id="modalSugerenciaLabel">
+              <i class="bi bi-check-circle-fill"></i> ¡Gracias por tu sugerencia!
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+          </div>
+          <div class="modal-body">
+            Tu sugerencia ha sido enviada correctamente.
+          </div>
+          <div class="modal-footer border-0">
+            <a href="../HTML/cliente.html" class="btn btn-outline-success">Volver</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function mostrarModal() {
+      var modal = new bootstrap.Modal(document.getElementById('modalSugerencia'));
+      modal.show();
+    }
+  </script>
+
+</body>
+</html>

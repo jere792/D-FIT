@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Comprar Membresía - D FIT</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+</head>
+<body class="bg-dark text-white">
+
+  <div class="container py-5">
+    
+    <!-- Logo -->
+    <div class="text-center mb-4">
+      <img src="../IMG/470570313_122114427446621193_2812408748916971266_n.jpg" alt="Logo D FIT" style="height: 80px;">
+    </div>
+
+    <!-- Título -->
+    <div class="text-center mb-5">
+      <h2 class="fw-bold">Comprar una <span class="text-warning">Membresía</span></h2>
+      <p class="text-white-50">Elige el plan que mejor se adapte a ti</p>
+    </div>
+
+    <!-- Planes de membresía -->
+    <div class="row g-4">
+
+      <!-- Plan 1 Mes -->
+      <div class="col-md-3">
+        <div class="card h-100 text-center bg-secondary text-white">
+          <div class="card-body">
+            <img src="../IMG/img1mes.jpg" class="img-fluid rounded mb-3" style="height: 150px; object-fit: cover;" alt="Membresía 1 mes">
+            <h5 class="fw-bold">1 Mes</h5>
+            <p>S/. 90</p>
+            <ul class="list-unstyled mb-3">
+              <li>✔️ Clases dirigidas</li>
+              <li>✔️ Entrenador personal</li>
+              <li>✔️ Acceso total</li>
+            </ul>
+            <button class="btn btn-warning w-100 fw-bold comprar-btn">Comprar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan 3 Meses -->
+      <div class="col-md-3">
+        <div class="card h-100 text-center bg-secondary text-white">
+          <div class="card-body">
+            <img src="../IMG/img3meses.avif" class="img-fluid rounded mb-3" style="height: 150px; object-fit: cover;" alt="Membresía 3 meses">
+            <h5 class="fw-bold">3 Meses</h5>
+            <p>S/. 230</p>
+            <ul class="list-unstyled mb-3">
+              <li>✔️ Clases dirigidas</li>
+              <li>✔️ Entrenador personal</li>
+              <li>✔️ Acceso total</li>
+            </ul>
+            <button class="btn btn-warning w-100 fw-bold comprar-btn">Comprar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan 6 Meses -->
+      <div class="col-md-3">
+        <div class="card h-100 text-center bg-secondary text-white">
+          <div class="card-body">
+            <img src="../IMG/img6meses.jpg" class="img-fluid rounded mb-3" style="height: 150px; object-fit: cover;" alt="Membresía 6 meses">
+            <h5 class="fw-bold">6 Meses</h5>
+            <p>S/. 309</p>
+            <ul class="list-unstyled mb-3">
+              <li>✔️ Clases dirigidas</li>
+              <li>✔️ Entrenador personal</li>
+              <li>✔️ Acceso total</li>
+            </ul>
+            <button class="btn btn-warning w-100 fw-bold comprar-btn">Comprar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Plan 12 Meses -->
+      <div class="col-md-3">
+        <div class="card h-100 text-center bg-secondary text-white">
+          <div class="card-body">
+            <img src="../IMG/img12meses.jpg" class="img-fluid rounded mb-3" style="height: 150px; object-fit: cover;" alt="Membresía 12 meses">
+            <h5 class="fw-bold">12 Meses</h5>
+            <p>S/. 499</p>
+            <ul class="list-unstyled mb-3">
+              <li>✔️ Clases dirigidas</li>
+              <li>✔️ Entrenador personal</li>
+              <li>✔️ Acceso total</li>
+            </ul>
+            <button class="btn btn-warning w-100 fw-bold comprar-btn">Comprar</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Botón de regresar -->
+    <div class="text-center mt-5">
+      <a href="../HTML/cliente.html" class="btn btn-outline-light">
+        <i class="bi bi-arrow-left"></i> Volver al panel
+      </a>
+    </div>
+
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN -->
+  <div class="modal fade" id="modalExito" tabindex="-1" aria-labelledby="modalExitoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content bg-dark text-white border-success">
+        <div class="modal-header border-0">
+          <h5 class="modal-title text-success" id="modalExitoLabel">
+            <i class="bi bi-check-circle-fill"></i> ¡Compra Exitosa!
+          </h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          La membresía ha sido registrada correctamente.
+        </div>
+        <div class="modal-footer border-0">
+          <button type="button" class="btn btn-outline-success" onclick="window.location.href='../HTML/cliente.html'">Aceptar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Mostrar modal al hacer clic en cualquier botón "Comprar"
+    document.querySelectorAll('.comprar-btn').forEach(boton => {
+      boton.addEventListener('click', function () {
+        const modal = new bootstrap.Modal(document.getElementById('modalExito'));
+        modal.show();
+      });
+    });
+  </script>
+
+</body>
+</html>

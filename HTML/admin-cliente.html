@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clientes Registrados - Admin</title>
+
+  <!-- Bootstrap + Icons + Chart.js -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-dark text-white">
+
+  <div class="container py-5">
+    <!-- Encabezado -->
+    <div class="text-center mb-4">
+      <h2 class="fw-bold">
+        <span class="text-warning">Clientes</span> Registrados
+      </h2>
+      <p class="text-white-50">Listado general de usuarios inscritos en el sistema</p>
+    </div>
+
+    <!-- Tabla de clientes -->
+    <div class="card bg-secondary p-4 shadow">
+      <h5 class="text-warning text-center mb-3"><i class="bi bi-person-lines-fill"></i> Lista de Clientes</h5>
+      <div class="table-responsive">
+        <table class="table table-dark table-bordered align-middle text-white">
+          <thead class="table-warning text-dark">
+            <tr>
+              <th>#</th>
+              <th>DNI</th>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Teléfono</th>
+              <th>Email</th>
+              <th>Fecha Registro</th>
+              <th>Estado de Membresía</th>
+              <th>Ficha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>12345678</td>
+              <td>Juan</td>
+              <td>Pérez</td>
+              <td>987654321</td>
+              <td>juanperez@email.com</td>
+              <td>2025-07-01</td>
+              <td><span class="badge bg-success">Activa</span></td>
+              <td><a href="#" class="btn btn-warning btn-sm"><i class="bi bi-file-earmark-text"></i> Ver</a></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>87654321</td>
+              <td>María</td>
+              <td>López</td>
+              <td>912345678</td>
+              <td>marialopez@email.com</td>
+              <td>2025-07-03</td>
+              <td><span class="badge bg-danger">Vencida</span></td>
+              <td><a href="#" class="btn btn-warning btn-sm"><i class="bi bi-file-earmark-text"></i> Ver</a></td>
+            </tr>
+            <!-- Más filas si deseas -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Gráfico 1: Por Hora -->
+    <div class="card bg-secondary mt-5 p-4 shadow">
+      <h5 class="text-warning text-center mb-3"><i class="bi bi-bar-chart-fill"></i> Ingresos por Hora (Hoy)</h5>
+      <canvas id="graficoPorHora" height="100"></canvas>
+    </div>
+
+    <!-- Gráfico 2: Por Día del Mes -->
+    <div class="card bg-secondary mt-5 p-4 shadow">
+      <h5 class="text-warning text-center mb-3"><i class="bi bi-graph-up"></i> Ingresos por Día (Julio 2025)</h5>
+      <canvas id="graficoPorDia" height="100"></canvas>
+    </div>
+
+    <!-- Botón volver -->
+    <div class="text-center mt-4">
+      <a href="/HTML/admin.html" class="btn btn-outline-light">
+        <i class="bi bi-arrow-left"></i> Volver al Panel
+      </a>
+    </div>
+  </div>
+
+  <!-- Script para gráficos -->
+  <script>
+    // === GRÁFICO POR HORA ===
+    new Chart(document.getElementById('graficoPorHora'), {
+      type: 'bar',
+      data: {
+        labels: ['6 AM', '7 AM', '8 AM', '9 AM', '10 AM', '11 AM', '12 PM'],
+        datasets: [{
+          label: 'Clientes',
+          data: [4, 6, 5, 9, 7, 3, 8],
+          backgroundColor: 'rgba(255, 193, 7, 0.8)',
+          borderColor: 'rgba(255, 193, 7, 1)',
+          borderWidth: 1,
+          borderRadius: 6
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          }
+        },
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+
+    // === GRÁFICO POR DÍA DEL MES ===
+    new Chart(document.getElementById('graficoPorDia'), {
+      type: 'line',
+      data: {
+        labels: Array.from({ length: 11 }, (_, i) => `Día ${i + 1}`), // Días del 1 al 15
+        datasets: [{
+          label: 'Clientes Registrados',
+          data: [20, 25, 40, 33, 60, 50, 45, 60, 50, 46, 39],
+          fill: true,
+          backgroundColor: 'rgba(255, 193, 7, 0.1)',
+          borderColor: 'rgba(255, 193, 7, 1)',
+          pointBackgroundColor: 'rgba(255, 193, 7, 1)',
+          tension: 0.3
+        }]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: '#fff' },
+            grid: { color: 'rgba(255,255,255,0.1)' }
+          }
+        },
+        plugins: {
+          legend: { labels: { color: '#fff' } }
+        }
+      }
+    });
+  </script>
+
+</body>
+</html>

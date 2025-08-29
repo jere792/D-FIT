@@ -1,0 +1,109 @@
+    <!DOCTYPE html>
+    <html lang="es">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Cliente - D FIT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+    </head>
+    <body class="bg-dark text-white">
+
+    <div class="container py-5">
+
+        <!-- Logo -->
+        <div class="text-center mb-4">
+        <img src="../IMG/470570313_122114427446621193_2812408748916971266_n.jpg" alt="D FIT Logo" style="height: 80px;">
+        </div>
+
+        <!-- Bienvenida -->
+        <div class="text-center mb-4">
+        <h2 class="fw-bold">¡Bienvenido, <span class="text-warning">Jeremy</span>!</h2>
+        <p class="text-white-50">Tu estado de membresía es <span class="badge bg-success">Activa</span></p>
+        </div>
+
+        <!-- Tarjetas resumen -->
+        <div class="row g-4 text-center mb-5">
+
+        <!-- Membresía -->
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white h-100">
+            <div class="card-body">
+                <i class="bi bi-card-checklist fs-1 mb-3 text-warning"></i>
+                <h5 class="fw-bold">Mi Membresía</h5>
+                <p>12 Meses<br>Vence: 15/07/2026</p>
+            </div>
+            </div>
+        </div>
+
+        <!-- Última asistencia -->
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white h-100">
+            <div class="card-body">
+                <i class="bi bi-calendar-check fs-1 mb-3 text-warning"></i>
+                <h5 class="fw-bold">Última Asistencia</h5>
+                <p>02 de Julio, 2025</p>
+            </div>
+            </div>
+        </div>
+
+        <!-- Sugerencia rápida -->
+        <div class="col-md-4">
+            <div class="card bg-secondary text-white h-100">
+            <div class="card-body">
+                <i class="bi bi-chat-dots fs-1 mb-3 text-warning"></i>
+                <h5 class="fw-bold">¿Tienes una sugerencia?</h5>
+                <a href="../HTML/cliente-sugerencia.html" class="btn btn-outline-light btn-sm mt-2">Enviar</a>
+            </div>
+            </div>
+        </div>
+
+        </div>
+
+        <!-- Menú de opciones -->
+        <div class="bg-black rounded p-3 shadow">
+            <div class="row text-center">
+
+                <div class="col-4 mb-3">
+                <a href="../HTML/cliente-estado.html" class="text-decoration-none text-white">
+                    <i class="bi bi-activity fs-3 text-warning"></i><br><small>Estado</small>
+                </a>
+                </div>
+
+                <div class="col-4 mb-3">
+                <a href="../HTML/cliente-asistencia.html" class="text-decoration-none text-white">
+                    <i class="bi bi-clock-history fs-3 text-warning"></i><br><small>Asistencias</small>
+                </a>
+                </div>
+
+                <div class="col-4 mb-3">
+                <a href="../HTML/cliente-actualizar-datos.html" class="text-decoration-none text-white">
+                    <i class="bi bi-pencil-square fs-3 text-warning"></i><br><small>Actualizar</small>
+                </a>
+                </div>
+
+                <div class="col-4">
+                <a href="../HTML/cliente-rutinas.html" class="text-decoration-none text-white">
+                    <i class="bi bi-play-circle fs-3 text-warning"></i><br><small>Rutinas</small>
+                </a>
+                </div>
+
+                <div class="col-4">
+                <a href="../HTML/cliente-comprar-membresia.html" class="text-decoration-none text-white">
+                    <i class="bi bi-cart-plus fs-3 text-warning"></i><br><small>Membresía</small>
+                </a>
+                </div>
+
+                <div class="col-4">
+                <a href="../HTML/loguearse.html" class="text-decoration-none text-white">
+                    <i class="bi bi-box-arrow-right fs-3 text-warning"></i><br><small>Salir</small>
+                </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+    </html>
